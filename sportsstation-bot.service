@@ -1,0 +1,25 @@
+# Systemd Service File
+# File ini membuat bot berjalan otomatis sebagai background service
+# Bot akan restart otomatis jika crash dan start saat VPS reboot
+
+[Unit]
+Description=Sports Station Alert Bot
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME  # Ganti dengan username VPS Anda
+WorkingDirectory=/home/YOUR_USERNAME/sportsstation-alert  # Ganti path
+Environment="PATH=/home/YOUR_USERNAME/sportsstation-alert/venv/bin"
+ExecStart=/home/YOUR_USERNAME/sportsstation-alert/venv/bin/python /home/YOUR_USERNAME/sportsstation-alert/sportsstation_bot.py
+
+# Restart otomatis jika crash
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/home/YOUR_USERNAME/sportsstation-alert/bot.log
+StandardError=append:/home/YOUR_USERNAME/sportsstation-alert/bot_error.log
+
+[Install]
+WantedBy=multi-user.target
